@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="Saraswati by NRT Institutions — joyful live learning for Nursery, LKG and UKG children.">
+  <title>Saraswati by NRT Institutions — Pre-Primary Live Tuition</title>
+
+  <!-- Tailwind CDN is convenient for this single-file starter. For production,
+       consider building Tailwind locally instead of relying on the CDN. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- EmailJS browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+  <!-- Cashfree Checkout SDK. Orders are created and verified by Cloudflare Pages Functions. -->
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --navy: #1e293b;
+      --blue: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff6e5 48%, #eff8ff 100%);
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Fredoka', sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .65; }
+    .grade-active {
+      background: #1d4ed8 !important;
+      color: #fff !important;
+      box-shadow: 0 5px 14px rgba(29, 78, 216, .2);
+    }
+    .field {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px 14px;
+      color: #1e293b;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, .13);
+    }
+    .field::placeholder { color: #94a3b8; }
+    .soft-shadow { box-shadow: 0 18px 50px rgba(124, 85, 32, .10); }
+    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+    .skip-link:focus { left: 8px; background: #fff; padding: 10px; border-radius: 8px; }
+    .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b-2 border-amber-100 bg-white/95 shadow-sm backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <a href="#top" class="flex items-center gap-3 no-underline" aria-label="Saraswati home">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-2xl shadow-md" aria-hidden="true">🌼</div>
+        <div>
+          <div class="font-display text-2xl font-bold leading-none text-orange-600">Saraswati</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">by NRT Institutions</div>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-2 text-sm font-bold" aria-label="Main navigation">
+        <a href="#programmes" class="rounded-full px-3 py-2 text-slate-700 hover:bg-amber-50">Programmes</a>
+        <a href="#how-it-works" class="rounded-full px-3 py-2 text-slate-700 hover:bg-amber-50">How it works</a>
+        <a href="#payments" class="rounded-full px-3 py-2 text-slate-700 hover:bg-amber-50">Pay Fees</a>
+        <a href="#free-trial" class="rounded-full bg-orange-500 px-4 py-2 text-white shadow hover:bg-orange-600">Book Free Trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="flex-grow">
+    <!-- Hero -->
+    <section id="top" class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-2">
+      <div class="text-center lg:text-left">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-extrabold text-amber-800">
+          <span aria-hidden="true">✨</span> Little learners, big possibilities
+        </div>
+        <h1 class="font-display text-5xl font-bold leading-tight text-indigo-800 sm:text-6xl">
+          Learning should feel like <span class="text-orange-500">an adventure!</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-600 lg:mx-0">
+          Welcome to Saraswati by NRT Institutions — a joyful online learning space for Nursery, LKG and UKG children.
+          Explore letters, numbers, stories and creative activities in a warm, encouraging environment.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <a href="#free-trial" class="rounded-full bg-orange-500 px-7 py-3.5 font-extrabold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600">Book a FREE Trial</a>
+          <a href="#programmes" class="rounded-full border-2 border-indigo-200 bg-white px-7 py-3.5 font-extrabold text-indigo-700 transition hover:bg-indigo-50">Explore Programmes</a>
+        </div>
+        <div class="mt-8 flex flex-wrap justify-center gap-5 text-sm font-bold text-slate-600 lg:justify-start">
+          <span>🎨 Creative activities</span>
+          <span>🔤 Early literacy</span>
+          <span>🔢 Number skills</span>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-xl">
+        <div class="absolute -left-4 top-8 h-24 w-24 rounded-full bg-yellow-200/70 blur-2xl" aria-hidden="true"></div>
+        <div class="absolute -right-3 bottom-5 h-28 w-28 rounded-full bg-sky-200/80 blur-2xl" aria-hidden="true"></div>
+        <div class="relative rounded-[2rem] border border-white bg-white p-5 soft-shadow sm:p-8">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex min-h-40 flex-col items-center justify-center rounded-3xl bg-orange-50 p-4 text-center">
+              <span class="text-5xl" aria-hidden="true">📚</span>
+              <p class="mt-3 font-display text-xl font-semibold text-orange-700">Story Time</p>
+            </div>
+            <div class="mt-8 flex min-h-40 flex-col items-center justify-center rounded-3xl bg-blue-50 p-4 text-center">
+              <span class="text-5xl" aria-hidden="true">🔢</span>
+              <p class="mt-3 font-display text-xl font-semibold text-blue-700">Number Fun</p>
+            </div>
+            <div class="-mt-8 flex min-h-40 flex-col items-center justify-center rounded-3xl bg-green-50 p-4 text-center">
+              <span class="text-5xl" aria-hidden="true">🎨</span>
+              <p class="mt-3 font-display text-xl font-semibold text-green-700">Create & Play</p>
+            </div>
+            <div class="flex min-h-40 flex-col items-center justify-center rounded-3xl bg-violet-50 p-4 text-center">
+              <span class="text-5xl" aria-hidden="true">🔤</span>
+              <p class="mt-3 font-display text-xl font-semibold text-violet-700">Letter Land</p>
+            </div>
+          </div>
+          <div class="mt-5 rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 px-5 py-4 text-center">
+            <p class="font-display text-xl font-semibold text-orange-800">Every little step is a big achievement! ⭐</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmes -->
+    <section id="programmes" class="bg-white/65 py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mx-auto mb-9 max-w-2xl text-center">
+          <p class="font-extrabold uppercase tracking-widest text-orange-600">Our programmes</p>
+          <h2 class="mt-2 font-display text-4xl font-bold text-indigo-800">Choose your learning stage</h2>
+          <p class="mt-3 text-slate-600">Select a grade to see a brief overview of its learning focus.</p>
+        </div>
+
+        <div class="mb-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Choose grade">
+          <button type="button" data-grade="Nursery" class="grade-btn grade-active rounded-full border border-slate-200 px-6 py-2.5 font-extrabold text-slate-700 transition">Nursery</button>
+          <button type="button" data-grade="LKG" class="grade-btn rounded-full border border-slate-200 bg-white px-6 py-2.5 font-extrabold text-slate-700 transition hover:bg-blue-50">LKG</button>
+          <button type="button" data-grade="UKG" class="grade-btn rounded-full border border-slate-200 bg-white px-6 py-2.5 font-extrabold text-slate-700 transition hover:bg-blue-50">UKG</button>
+        </div>
+
+        <div class="rounded-3xl border border-amber-100 bg-white p-6 soft-shadow sm:p-9">
+          <div class="grid items-center gap-7 md:grid-cols-[1.2fr_.8fr]">
+            <div>
+              <span id="grade-kicker" class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-blue-700">Early exploration</span>
+              <h3 id="grade-title" class="mt-3 font-display text-3xl font-bold text-orange-600">Nursery</h3>
+              <p id="grade-description" class="mt-3 max-w-2xl leading-7 text-slate-600">Explore colours, shapes, sounds, stories and early number concepts through playful learning experiences.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-2xl bg-orange-50 p-4"><div class="text-3xl" aria-hidden="true">🔤</div><p class="mt-2 font-bold text-orange-700">Language</p></div>
+              <div class="rounded-2xl bg-blue-50 p-4"><div class="text-3xl" aria-hidden="true">🔢</div><p class="mt-2 font-bold text-blue-700">Numbers</p></div>
+              <div class="rounded-2xl bg-green-50 p-4"><div class="text-3xl" aria-hidden="true">🧩</div><p class="mt-2 font-bold text-green-700">Thinking</p></div>
+              <div class="rounded-2xl bg-violet-50 p-4"><div class="text-3xl" aria-hidden="true">🎨</div><p class="mt-2 font-bold text-violet-700">Creativity</p></div>
+            </div>
+          </div>
+          <div class="mt-7 text-center">
+            <a href="#free-trial" id="grade-book-link" class="inline-flex rounded-full bg-indigo-600 px-6 py-3 font-extrabold text-white shadow hover:bg-indigo-700">Book a <span class="ml-1" id="grade-book-label">Nursery</span> Trial</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="mx-auto mb-10 max-w-2xl text-center">
+        <p class="font-extrabold uppercase tracking-widest text-orange-600">Simple to get started</p>
+        <h2 class="mt-2 font-display text-4xl font-bold text-indigo-800">How it works</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-orange-100 bg-white p-6 text-center soft-shadow">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-3xl">📝</div>
+          <h3 class="mt-4 font-display text-2xl font-semibold text-orange-700">1. Book a trial</h3>
+          <p class="mt-2 leading-7 text-slate-600">Share your contact details and choose your child's grade.</p>
+        </article>
+        <article class="rounded-3xl border border-blue-100 bg-white p-6 text-center soft-shadow">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-3xl">📞</div>
+          <h3 class="mt-4 font-display text-2xl font-semibold text-blue-700">2. We contact you</h3>
+          <p class="mt-2 leading-7 text-slate-600">Our team can follow up to discuss the trial-class details.</p>
+        </article>
+        <article class="rounded-3xl border border-green-100 bg-white p-6 text-center soft-shadow">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-3xl">🌈</div>
+          <h3 class="mt-4 font-display text-2xl font-semibold text-green-700">3. Start learning</h3>
+          <p class="mt-2 leading-7 text-slate-600">Begin exploring, learning and growing with Saraswati.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- Online payments -->
+    <section id="payments" class="bg-white/70 py-16">
+      <div class="mx-auto max-w-4xl px-4">
+        <div class="rounded-3xl border border-emerald-100 bg-white p-6 text-center soft-shadow sm:p-9">
+          <div class="text-4xl" aria-hidden="true">💳</div>
+          <p class="mt-3 font-extrabold uppercase tracking-widest text-emerald-700">Secure online payment</p>
+          <h2 class="mt-2 font-display text-4xl font-bold text-indigo-800">Pay Saraswati Fees</h2>
+          <p class="mx-auto mt-3 max-w-2xl leading-7 text-slate-600">
+            Pay the Saraswati programme fee securely through Cashfree. The fee is fixed by NRT Institutions and cannot be changed in the browser.
+          </p>
+
+          <div class="mx-auto mt-6 max-w-lg rounded-2xl bg-emerald-50 p-5 text-left">
+            <div class="text-center">
+              <p class="text-sm font-bold text-emerald-800">Amount payable</p>
+              <p id="payment-amount" class="mt-1 font-display text-4xl font-bold text-emerald-700">₹999</p>
+              <p id="payment-config-status" class="mt-2 text-xs text-slate-500" role="status" aria-live="polite">Checking Cashfree availability…</p>
+            </div>
+
+            <form id="payment-form" class="mt-5 space-y-3">
+              <div>
+                <label for="payer-name" class="mb-1 block text-sm font-extrabold text-slate-700">Payer's name *</label>
+                <input id="payer-name" name="payer_name" class="field" type="text" maxlength="100" autocomplete="name" placeholder="Full name" required>
+              </div>
+              <div>
+                <label for="payer-email" class="mb-1 block text-sm font-extrabold text-slate-700">Email address *</label>
+                <input id="payer-email" name="payer_email" class="field" type="email" maxlength="150" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <div>
+                <label for="payer-phone" class="mb-1 block text-sm font-extrabold text-slate-700">Mobile number *</label>
+                <input id="payer-phone" name="payer_phone" class="field" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="10-digit mobile number" pattern="[0-9]{10,15}" title="Enter a 10 to 15 digit phone number" required>
+              </div>
+              <button id="pay-now-btn" type="submit" disabled class="w-full rounded-full bg-emerald-600 px-8 py-3.5 font-extrabold text-white shadow-lg transition hover:bg-emerald-700">
+                PAY ₹999 SECURELY
+              </button>
+            </form>
+            <p id="payment-status" class="mt-4 min-h-6 text-center text-sm font-bold" role="status" aria-live="polite"></p>
+          </div>
+          <p class="mt-4 text-xs leading-5 text-slate-400">Cashfree securely processes the payment. Payment is confirmed only after the website checks the order status with Cashfree's server.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free trial form -->
+    <section id="free-trial" class="bg-gradient-to-b from-amber-50 to-sky-50 py-16">
+      <div class="mx-auto grid max-w-6xl items-start gap-9 px-4 lg:grid-cols-[.85fr_1.15fr]">
+        <div class="pt-3">
+          <p class="font-extrabold uppercase tracking-widest text-orange-600">Start with a free trial</p>
+          <h2 class="mt-2 font-display text-4xl font-bold leading-tight text-indigo-800 sm:text-5xl">Let's make learning joyful.</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">Complete the form and our team will receive your request by email. Please provide a phone number so the team can contact you to coordinate the trial.</p>
+          <div class="mt-7 rounded-2xl border border-amber-200 bg-white/80 p-5">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl" aria-hidden="true">📩</span>
+              <div>
+                <p class="font-extrabold text-slate-800">Booking notifications</p>
+                <p class="text-sm text-slate-600">Booking notifications sent to nrtinstitutions@gmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-white bg-white p-6 soft-shadow sm:p-8">
+          <h3 class="font-display text-3xl font-bold text-orange-600">Book your FREE trial</h3>
+          <p class="mt-2 text-sm text-slate-500">Fields marked * are required.</p>
+
+          <form id="demo-booking-form" class="mt-6 space-y-4">
+            <!-- Honeypot field: leave blank. It helps filter simple bots. -->
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="parent_name" class="mb-1.5 block text-sm font-extrabold text-slate-700">Parent's name *</label>
+                <input id="parent_name" name="parent_name" class="field" type="text" placeholder="Your full name" maxlength="100" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="student_name" class="mb-1.5 block text-sm font-extrabold text-slate-700">Child's name *</label>
+                <input id="student_name" name="student_name" class="field" type="text" placeholder="Child's name" maxlength="100" required>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="parent_email" class="mb-1.5 block text-sm font-extrabold text-slate-700">Parent's email *</label>
+                <input id="parent_email" name="parent_email" class="field" type="email" placeholder="you@example.com" maxlength="150" autocomplete="email" required>
+              </div>
+              <div>
+                <label for="phone" class="mb-1.5 block text-sm font-extrabold text-slate-700">Phone number *</label>
+                <input id="phone" name="phone" class="field" type="tel" placeholder="Contact number" maxlength="25" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="grade" class="mb-1.5 block text-sm font-extrabold text-slate-700">Choose grade *</label>
+                <select id="grade" name="grade" class="field" required>
+                  <option value="">Select a grade</option>
+                  <option value="Nursery">Nursery</option>
+                  <option value="LKG">LKG</option>
+                  <option value="UKG">UKG</option>
+                </select>
+              </div>
+              <div>
+                <label for="preferred_date" class="mb-1.5 block text-sm font-extrabold text-slate-700">Preferred date</label>
+                <input id="preferred_date" name="preferred_date" class="field" type="date">
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="mb-1.5 block text-sm font-extrabold text-slate-700">Anything we should know? (optional)</label>
+              <textarea id="message" name="message" class="field" rows="4" maxlength="1000" placeholder="Share a convenient time or any questions."></textarea>
+            </div>
+
+            <label class="flex items-start gap-3 text-sm leading-6 text-slate-600">
+              <input id="consent" name="consent" type="checkbox" class="mt-1 h-4 w-4 accent-orange-500" required>
+              <span>I agree that Saraswati by NRT Institutions may contact me about this free-trial request.</span>
+            </label>
+
+            <button id="demo-submit-btn" type="submit" class="w-full rounded-xl bg-orange-500 px-6 py-4 font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600">
+              BOOK FREE TRIAL 🚀
+            </button>
+            <p id="demo-status" class="min-h-6 text-center text-sm font-bold" role="status" aria-live="polite"></p>
+            <p class="text-center text-xs leading-5 text-slate-400">Submitting this form sends the details to the email address configured in the EmailJS template. It does not automatically confirm a trial-class time.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stars / engagement panel -->
+    <section class="mx-auto max-w-5xl px-4 py-14 text-center">
+      <div class="rounded-3xl bg-gradient-to-r from-amber-100 to-orange-100 p-8 sm:p-10">
+        <div class="text-4xl" aria-hidden="true">⭐ 🌟 ⭐</div>
+        <h2 class="mt-3 font-display text-3xl font-bold text-orange-700">Celebrate every little achievement!</h2>
+        <p class="mx-auto mt-2 max-w-xl text-slate-600">A little encouragement can make learning feel exciting. This sample star counter is for on-page fun only; it is not a saved student account or reward programme.</p>
+        <div class="mt-5 text-2xl font-extrabold text-amber-800"><span id="star-count">12</span> Stars</div>
+        <button id="earn-star-btn" type="button" class="mt-4 rounded-full bg-orange-500 px-6 py-3 font-extrabold text-white shadow hover:bg-orange-600">Add a star ⭐</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-indigo-950 px-4 py-9 text-center text-white">
+    <h2 class="font-display text-2xl font-bold text-amber-300">Saraswati by NRT Institutions</h2>
+    <p class="mt-2 text-sm text-indigo-200">Making early learning joyful, engaging and meaningful.</p>
+    <p class="mt-4 text-xs text-indigo-300">© <span id="year"></span> NRT Institutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    'use strict';
+
+    // ------------------------------------------------------------
+    // EMAILJS CONFIGURATION — supplied for Saraswati by the user.
+    // These are browser-side identifiers; never add an EmailJS
+    // private key or Gmail password to this file.
+    // ------------------------------------------------------------
+    const EMAILJS_PUBLIC_KEY = 'XSaLwqccHjiN3vRyS';
+    const EMAILJS_SERVICE_ID = 'nrt';
+    const EMAILJS_TEMPLATE_ID = 'template_v72xqr9';
+    const NOTIFICATION_EMAIL = 'nrtinstitutions@gmail.com';
+
+    const emailStatus = {
+      ready: false,
+      initialized: false
+    };
+
+    function setBookingStatus(message, type) {
+      const status = document.getElementById('demo-status');
+      status.textContent = message;
+      status.className = 'min-h-6 text-center text-sm font-bold';
+      if (type === 'success') status.classList.add('text-green-700');
+      else if (type === 'error') status.classList.add('text-red-600');
+      else status.classList.add('text-slate-600');
+    }
+
+    function initializeEmailJS() {
+      if (!window.emailjs) {
+        console.error('EmailJS SDK did not load. Check your internet connection or the SDK script URL.');
+        return;
+      }
+
+      try {
+        emailjs.init({
+          publicKey: EMAILJS_PUBLIC_KEY,
+          blockHeadless: true,
+          limitRate: {
+            id: 'saraswati-free-trial-form',
+            throttle: 10000
+          }
+        });
+        emailStatus.initialized = true;
+        emailStatus.ready = true;
+      } catch (error) {
+        console.error('EmailJS initialization failed:', error);
+        emailStatus.ready = false;
+      }
+    }
+
+    // Grade selector updates the programme panel and preselects that grade
+    // in the trial booking form.
+    const gradeDetails = {
+      Nursery: {
+        kicker: 'Early exploration',
+        description: 'Explore colours, shapes, sounds, stories and early number concepts through playful learning experiences.'
+      },
+      LKG: {
+        kicker: 'Building foundations',
+        description: 'Build early reading, writing, counting, communication and observation skills through guided activities.'
+      },
+      UKG: {
+        kicker: 'Getting school-ready',
+        description: 'Strengthen language, early mathematics, thinking skills and confidence for the next stage of learning.'
+      }
+    };
+
+    const gradeButtons = document.querySelectorAll('.grade-btn');
+    const gradeSelect = document.getElementById('grade');
+
+    gradeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const grade = button.dataset.grade;
+        if (!gradeDetails[grade]) return;
+
+        gradeButtons.forEach((item) => {
+          item.classList.remove('grade-active');
+          item.classList.add('bg-white');
+        });
+        button.classList.add('grade-active');
+        button.classList.remove('bg-white');
+
+        document.getElementById('grade-kicker').textContent = gradeDetails[grade].kicker;
+        document.getElementById('grade-title').textContent = grade;
+        document.getElementById('grade-description').textContent = gradeDetails[grade].description;
+        document.getElementById('grade-book-label').textContent = grade;
+        gradeSelect.value = grade;
+      });
+    });
+
+    // Keep the requested date from being set in the past.
+    const preferredDate = document.getElementById('preferred_date');
+    const now = new Date();
+    const localToday = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    preferredDate.min = localToday;
+
+    // Submit a free-trial request and email the notification through EmailJS.
+    const bookingForm = document.getElementById('demo-booking-form');
+    const submitButton = document.getElementById('demo-submit-btn');
+
+    bookingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!bookingForm.reportValidity()) return;
+
+      // Simple honeypot check for basic automated spam.
+      const honeypot = document.getElementById('website');
+      if (honeypot.value.trim() !== '') {
+        setBookingStatus('Unable to submit this request. Please try again.', 'error');
+        return;
+      }
+
+      if (!emailStatus.ready || !window.emailjs) {
+        setBookingStatus('The email service is not available. Please check the EmailJS setup and try again.', 'error');
+        return;
+      }
+
+      const formData = new FormData(bookingForm);
+      const templateParams = {
+        to_email: NOTIFICATION_EMAIL,
+        parent_name: String(formData.get('parent_name') || '').trim(),
+        student_name: String(formData.get('student_name') || '').trim(),
+        parent_email: String(formData.get('parent_email') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        grade: String(formData.get('grade') || '').trim(),
+        preferred_date: String(formData.get('preferred_date') || '').trim() || 'Not specified',
+        message: String(formData.get('message') || '').trim() || 'No additional information',
+        booking_submitted_at: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'SENDING REQUEST...';
+      setBookingStatus('Submitting your free-trial request…', 'info');
+
+      try {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          templateParams
+        );
+
+        setBookingStatus('Thank you! Your free-trial request has been sent. Our team will contact you.', 'success');
+        bookingForm.reset();
+        preferredDate.min = localToday;
+      } catch (error) {
+        console.error('EmailJS booking email failed:', error);
+        const detail = error && (error.text || error.message) ? (error.text || error.message) : 'Please verify your EmailJS Service ID, Template ID, template variables and recipient settings.';
+        setBookingStatus('We could not send your request. ' + detail, 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'BOOK FREE TRIAL 🚀';
+      }
+    });
+
+    // Header and hero CTAs scroll directly to the actual booking form.
+    document.querySelectorAll('a[href="#free-trial"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const selectedGrade = gradeSelect.value;
+        if (selectedGrade && gradeDetails[selectedGrade]) {
+          document.getElementById('grade-book-label').textContent = selectedGrade;
+        }
+      });
+    });
+
+    // Demo star counter. This is intentionally not a sign-in or student record system.
+    let stars = 12;
+    const starCount = document.getElementById('star-count');
+    document.getElementById('earn-star-btn').addEventListener('click', () => {
+      stars += 1;
+      starCount.textContent = String(stars);
+    });
+
+
+    // ------------------------------------------------------------
+    // CASHFREE CHECKOUT
+    // Cashfree App ID and Secret Key are kept as Cloudflare secrets.
+    // The browser receives only the short-lived payment_session_id.
+    // The amount is fixed at ₹999 in the Cloudflare Function.
+    // ------------------------------------------------------------
+    const payButton = document.getElementById('pay-now-btn');
+    const paymentStatus = document.getElementById('payment-status');
+    const paymentConfigStatus = document.getElementById('payment-config-status');
+    const paymentForm = document.getElementById('payment-form');
+    let cashfreeClient = null;
+    let cashfreeMode = 'sandbox';
+
+    function setPaymentStatus(message, type) {
+      paymentStatus.textContent = message;
+      paymentStatus.className = 'mt-4 min-h-6 text-center text-sm font-bold';
+      if (type === 'success') paymentStatus.classList.add('text-green-700');
+      else if (type === 'error') paymentStatus.classList.add('text-red-600');
+      else paymentStatus.classList.add('text-slate-600');
+    }
+
+    async function loadCashfreeConfig() {
+      try {
+        const response = await fetch('/api/cashfree/config', {
+          headers: { 'Accept': 'application/json' }
+        });
+        const config = await response.json();
+        if (!response.ok) throw new Error(config.error || 'Cashfree is not configured.');
+
+        cashfreeMode = config.mode === 'production' ? 'production' : 'sandbox';
+        if (typeof window.Cashfree !== 'function') {
+          throw new Error('Cashfree Checkout could not load. Check your internet connection.');
+        }
+
+        cashfreeClient = window.Cashfree({ mode: cashfreeMode });
+        document.getElementById('payment-amount').textContent = new Intl.NumberFormat('en-IN', {
+          style: 'currency', currency: 'INR', maximumFractionDigits: 0
+        }).format(Number(config.amount || 999));
+
+        paymentConfigStatus.textContent = cashfreeMode === 'sandbox'
+          ? 'Test mode is active. Use Cashfree test credentials.'
+          : 'Cashfree live mode is active.';
+        payButton.disabled = false;
+      } catch (error) {
+        console.error('Cashfree configuration error:', error);
+        paymentConfigStatus.textContent = error.message || 'Payment setup is incomplete.';
+        payButton.disabled = true;
+      }
+    }
+
+    async function verifyCashfreeOrder(orderId) {
+      setPaymentStatus('Checking payment status with Cashfree…', 'info');
+      try {
+        const response = await fetch('/api/cashfree/verify-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ order_id: orderId })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not verify the payment.');
+
+        if (result.paid === true) {
+          setPaymentStatus('Payment successful and verified. Order ID: ' + orderId, 'success');
+        } else {
+          setPaymentStatus('Payment is not confirmed yet (status: ' + (result.order_status || 'unknown') + '). Please contact NRT Institutions before retrying.', 'error');
+        }
+      } catch (error) {
+        console.error('Cashfree verification error:', error);
+        setPaymentStatus(error.message || 'Could not verify payment. Please contact NRT Institutions.', 'error');
+      }
+    }
+
+    async function startCashfreePayment(event) {
+      event.preventDefault();
+      if (!cashfreeClient) {
+        setPaymentStatus('Cashfree is not ready. Please refresh the page or contact NRT Institutions.', 'error');
+        return;
+      }
+      if (!paymentForm.reportValidity()) return;
+
+      const payerName = document.getElementById('payer-name').value.trim();
+      const payerEmail = document.getElementById('payer-email').value.trim();
+      const payerPhone = document.getElementById('payer-phone').value.trim();
+
+      payButton.disabled = true;
+      payButton.textContent = 'CREATING SECURE ORDER…';
+      setPaymentStatus('Preparing your secure Cashfree checkout…', 'info');
+
+      try {
+        const response = await fetch('/api/cashfree/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            customer_name: payerName,
+            customer_email: payerEmail,
+            customer_phone: payerPhone
+          })
+        });
+        const order = await response.json();
+        if (!response.ok) throw new Error(order.error || 'Could not create a payment order.');
+        if (!order.payment_session_id || !order.order_id) {
+          throw new Error('Cashfree did not return a valid payment session.');
+        }
+
+        payButton.textContent = 'OPENING CASHFREE…';
+        const checkoutResult = await cashfreeClient.checkout({
+          paymentSessionId: order.payment_session_id,
+          redirectTarget: '_self'
+        });
+
+        // If Cashfree returns control to this page rather than redirecting,
+        // still verify with the server. Never trust the browser result alone.
+        if (checkoutResult && checkoutResult.error) {
+          throw new Error(checkoutResult.error.message || 'Cashfree checkout could not be opened.');
+        }
+        if (checkoutResult && checkoutResult.paymentDetails) {
+          await verifyCashfreeOrder(order.order_id);
+        }
+      } catch (error) {
+        console.error('Cashfree checkout error:', error);
+        setPaymentStatus(error.message || 'Unable to start payment. Please try again.', 'error');
+        payButton.disabled = false;
+        payButton.textContent = 'PAY ₹999 SECURELY';
+      }
+    }
+
+    paymentForm.addEventListener('submit', startCashfreePayment);
+    loadCashfreeConfig();
+
+    // Cashfree returns to this page with the order ID. Verify it on the server.
+    const returnUrl = new URL(window.location.href);
+    const returnedOrderId = returnUrl.searchParams.get('cf_order_id');
+    if (returnedOrderId) {
+      verifyCashfreeOrder(returnedOrderId);
+      returnUrl.searchParams.delete('cf_order_id');
+      window.history.replaceState({}, document.title, returnUrl.pathname + returnUrl.search + returnUrl.hash);
+    }
+
+    // Footer year.
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+
+    // Initialize after the SDK script has loaded.
+    initializeEmailJS();
+  </script>
+</body>
+</html>
